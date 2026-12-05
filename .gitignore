@@ -1,0 +1,15 @@
+# IDE settings
+.idea/
+.vscode/
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Private meeting data
+private/
+
+# Model artifacts
+checkpoints/
