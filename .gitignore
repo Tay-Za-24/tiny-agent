@@ -1,12 +1,20 @@
-# IDE settings
+# macOS and IDE settings
+.DS_Store
 .idea/
 .vscode/
+
+# Local Graphify installation and generated graph
+/.agents/skills/graphify/
+/graphify-out/
 
 # Python
 .venv/
 __pycache__/
 .pytest_cache/
 .ruff_cache/
+
+# Downloaded AMI corpus
+/data/ami_public_manual_1.6.2/
 
 # Private meeting data
 private/

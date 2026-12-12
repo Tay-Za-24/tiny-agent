@@ -1,0 +1,45 @@
+text,decision,action_item
+"We’ve agreed to keep the current design.",1,0
+"I’ll send the revised budget by Thursday.",0,1
+"Maybe we should delay the launch.",0,0
+"We approved the budget. I’ll update the spreadsheet today.",1,1
+"Can someone check the numbers before the review?",0,0
+"Can you check the numbers? Yep, I’ll check them this afternoon.",0,1
+"Maybe we should order new monitors.",0,0
+"We agreed to order new monitors.",1,0
+"We could move the deadline to Friday.",0,0
+"We decided to move the deadline to Friday.",1,0
+"Can you send the notes tomorrow?",0,0
+"Can you send the notes tomorrow? Yes, I’ll send them in the morning.",0,1
+"Maybe we should replace the hallway signs, but we’re still looking at options.",0,0
+"We decided to launch in September. That’s the final date.",1,0
+"I’ll send the meeting notes to the volunteers after lunch.",0,1
+"We approved the new logo. I’ll send the final files to the printer tomorrow.",1,1
+"Could we launch the pilot earlier? I’m just putting the idea out there.",0,0
+"Everyone agreed to keep the help desk open on Saturdays.",1,0
+"Can you review the draft contract? Yes, I’ll read it this afternoon.",0,1
+"We chose the north entrance for check-in. I’ll update the signs before opening.",1,1
+"If the supplier calls back, I might be able to help with the stock count.",0,0
+"The motion passed. The library will close at six on Fridays.",1,0
+"I can handle the repairs. I’ll book a technician tomorrow morning.",0,1
+"The team decided to move the training online. I’ll send everyone the joining link.",1,1
+"Has anyone checked the invoice yet? We can talk about it after the break.",0,0
+"We settled on the fixed-price option after reviewing both quotes.",1,0
+"Leave the room booking with me. I’ll confirm it by three.",0,1
+"The board voted to extend the trial. Omar: I’ll revise the calendar today.",1,1
+"I’ve already uploaded the photos from last week.",0,0
+"The group chose the smaller office after comparing the two leases.",1,0
+"I’ll ask the designer for the updated mockups by tomorrow.",0,1
+"We agreed to offer remote attendance. Sam: I’ll test the video link before the session.",1,1
+"One option is to shorten the onboarding session. Let’s think about it.",0,0
+"It’s settled. We’ll accept card payments only at the front desk.",1,0
+"Could someone back up the photos? Dina: I’ll do it before I leave.",0,1
+"We decided to use reusable cups. I’ll order the first batch on Thursday.",1,1
+"We discussed hiring another editor, but we’re still weighing the options.",0,0
+"After the vote, the new membership rate was approved.",1,0
+"I’ll check who can cover the front desk and report back this afternoon.",0,1
+"We agreed to publish the schedule on Wednesday. I’ll update the website first thing that morning.",1,1
+"Can someone send a reminder about the survey?",0,0
+"We’re sticking with the existing booking system. That’s the final call.",1,0
+"Jules: I can take the follow-up. I’ll reach out to the supplier this week.",0,1
+"The committee picked the community center. I’ll confirm the reservation with the coordinator.",1,1

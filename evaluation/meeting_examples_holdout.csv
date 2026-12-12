@@ -1,0 +1,17 @@
+text,decision,action_item
+"Could we drop the printed brochures? I’d like to hear the cost first.",0,0
+"The committee voted to keep the grant application open through June.",1,0
+"I’ll upload the recordings to the shared folder tonight.",0,1
+"We settled on a morning slot. Priya will reserve the studio, and she confirmed she can do it.",1,1
+"I sent the agenda yesterday, and the team has already read it.",0,0
+"That settles it. We’re going with the smaller venue.",1,0
+"Could you check the inventory? Yes, I’ll count everything after lunch.",0,1
+"We approved the new menu. I’ll notify the kitchen before dinner service.",1,1
+"What if we switch the meeting to a phone call?",0,0
+"The group chose the blue cover over the green one.",1,0
+"I can take that on. I’ll call the caterer before noon.",0,1
+"The group agreed to waive the late fee. I’ll update the customer’s account this afternoon.",1,1
+"We might need someone to check the audio, but let’s discuss it first.",0,0
+"We’ll keep the current refund policy. Everyone agreed.",1,0
+"Yes, I’ll draft the survey questions by the end of the day.",0,1
+"It’s official: we’re canceling the evening workshop. I’ll email the attendees now.",1,1
