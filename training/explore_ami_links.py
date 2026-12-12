@@ -4,6 +4,7 @@ import argparse
 import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from typing import NamedTuple
 
 CORPUS = Path(__file__).resolve().parents[1] / "data" / "ami_public_manual_1.6.2"
 MEETING = "ES2008c"
@@ -11,6 +12,14 @@ SUMMARY_ID = "ES2008c.rdhillon.s.17"
 CONTEXT_TURNS = 3
 NITE = "{http://nite.sourceforge.net/}"
 XML_ID = f"{NITE}id"
+
+
+class Turn(NamedTuple):
+    start: float
+    end: float
+    speaker: str
+    text: str
+    act_id: str
 
 
 def split_link(href):
@@ -26,9 +35,18 @@ def read_words(href, words_by_file):
     return words[first : last + 1]  # The XML range includes its last word.
 
 
-def read_timeline():
+def summary_links(meeting):
+    links = ET.parse(CORPUS / "extractive" / f"{meeting}.summlink.xml")
+    for link in links.findall("summlink"):
+        pointers = {p.attrib["role"]: split_link(p.attrib["href"])[1] for p in link}
+        for summary_id in pointers["abstractive"]:
+            for act_id in pointers["extractive"]:
+                yield summary_id, act_id
+
+
+def read_timeline(meeting=MEETING):
     words_by_file = {}
-    for path in (CORPUS / "words").glob(f"{MEETING}.*.words.xml"):
+    for path in (CORPUS / "words").glob(f"{meeting}.*.words.xml"):
         words = list(ET.parse(path).getroot())
         positions = {
             word.attrib[XML_ID]: position for position, word in enumerate(words)
@@ -36,7 +54,7 @@ def read_timeline():
         words_by_file[path.name] = (words, positions)
 
     timeline = []
-    for path in (CORPUS / "dialogueActs").glob(f"{MEETING}.*.dialog-act.xml"):
+    for path in (CORPUS / "dialogueActs").glob(f"{meeting}.*.dialog-act.xml"):
         speaker = path.name.split(".")[1]
         for act in ET.parse(path).iter("dact"):
             words = []
@@ -57,7 +75,7 @@ def read_timeline():
             start = float(timed_words[0].attrib["starttime"])
             end = float(timed_words[-1].attrib["endtime"])
             text = re.sub(r"\s+([,.?!:;])", r"\1", text)
-            timeline.append((start, end, speaker, text, act.attrib[XML_ID]))
+            timeline.append(Turn(start, end, speaker, text, act.attrib[XML_ID]))
 
     return sorted(timeline)
 
@@ -80,13 +98,9 @@ def main():
         parser.error(f"Summary item {summary_id} is missing from {MEETING}")
     print(f"Summary: {item.text}")
 
-    links = ET.parse(CORPUS / "extractive" / f"{MEETING}.summlink.xml")
-    linked_ids = set()
-    for link in links.findall("summlink"):
-        pointers = {pointer.attrib["role"]: pointer.attrib["href"] for pointer in link}
-        if pointers["abstractive"].endswith(f"#id({summary_id})"):
-            _, act_ids = split_link(pointers["extractive"])
-            linked_ids.update(act_ids)
+    linked_ids = {
+        act_id for item_id, act_id in summary_links(MEETING) if item_id == summary_id
+    }
 
     timeline = read_timeline()
     visible_turns = set()

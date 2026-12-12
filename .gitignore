@@ -13,8 +13,9 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 
-# Downloaded AMI corpus
+# Downloaded AMI corpus and local review files
 /data/ami_public_manual_1.6.2/
+/data/ami_review/
 
 # Private meeting data
 private/
